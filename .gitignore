@@ -1,0 +1,42 @@
+# Local environments and editor settings
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated build output
+node_modules/
+dist/
+build/
+coverage/
+htmlcov/
+*.egg-info/
+*.tsbuildinfo
+
+# Local runtime, uploads, databases, and logs
+.runtime/
+data/
+*.pid
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Operating-system files and generated shortcuts
+.DS_Store
+Thumbs.db
+Desktop.ini
+CodeAtlas.lnk

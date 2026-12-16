@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80">
+  <rect width="330" height="80" rx="12" fill="#09090D"/>
+  <path d="M40 8L12 65H23L40 29L57 65H68L40 8Z" fill="#7138C8"/>
+  <path d="M40 29L49 48H31L40 29Z" fill="#09090D"/>
+  <circle cx="40" cy="8" r="3" fill="#D9B65C"/>
+  <text x="82" y="36" fill="#F4F0FA" font-family="Space Grotesk, Inter, sans-serif" font-size="21" font-weight="600" letter-spacing="3">CODE</text>
+  <text x="82" y="60" fill="#D9B65C" font-family="Space Grotesk, Inter, sans-serif" font-size="21" font-weight="600" letter-spacing="3">ATLAS</text>
+</svg>
