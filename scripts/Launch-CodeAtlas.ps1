@@ -13,6 +13,11 @@ $FrontendPidFile = Join-Path $RuntimeDir "frontend.pid"
 $BackendUrl = "http://127.0.0.1:8000/api/health"
 $FrontendUrl = "http://127.0.0.1:5173/"
 
+if (-not (Test-Path (Join-Path $Root ".venv\Scripts\python.exe")) -or
+    -not (Test-Path (Join-Path $Root "node_modules\.bin\vite.cmd"))) {
+    throw "CodeAtlas is not installed yet. Run .\scripts\Install-CodeAtlas.ps1 from the project folder first."
+}
+
 New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
 
 function Test-Endpoint([string]$Url) {
@@ -35,9 +40,6 @@ function Start-LoggedProcess([string]$FilePath, [string[]]$ArgumentList, [string
 
 if (-not (Test-Endpoint $BackendUrl)) {
     $python = Join-Path $Root ".venv\Scripts\python.exe"
-    if (-not (Test-Path $python)) {
-        $python = (Get-Command python -ErrorAction Stop).Source
-    }
     $backend = Start-LoggedProcess $python @("-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000") "backend"
     Set-Content -LiteralPath $BackendPidFile -Value $backend.Id -NoNewline
 }

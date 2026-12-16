@@ -128,45 +128,30 @@ custom endpoint.
 
 ## Get started on Windows
 
-You will need Python 3.11 or newer and Node.js 20.19+ (or 22.12+).
-
-From the CodeAtlas project folder, install the dependencies once:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-npm install
-```
-
-Then create the **CodeAtlas** desktop and Start Menu shortcuts:
+Install **Python 3.11+** and **Node.js 20.19+ or 22.12+** once. Then download
+and extract the CodeAtlas project, open PowerShell in its folder, and run this
+single setup command:
 
 ```powershell
-.\scripts\Setup-CodeAtlas.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Install-CodeAtlas.ps1
 ```
 
-If Windows blocks the script, run it with a one-time process-scoped policy
-bypass:
+The installer creates the private Python environment, installs the app and
+website dependencies, and adds CodeAtlas shortcuts to your desktop and Start
+Menu. Keep the extracted project folder where it is: the shortcuts launch the
+app from that folder.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Setup-CodeAtlas.ps1
-```
+After setup, double-click the **CodeAtlas** desktop shortcut (or find it in the
+Start Menu). It starts the local services and opens CodeAtlas in your browser.
+The first install needs an internet connection to download dependencies; later
+launches use the installed copies.
 
-After setup, launch CodeAtlas from the **CodeAtlas** shortcut. It starts the
-backend and website, then opens your browser. The uploaded gold-and-purple
-emblem is used for the app icon.
+To launch without a shortcut, run
+`.\scripts\Launch-CodeAtlas.ps1` from the project folder. To stop the local
+services, run `.\scripts\Stop-CodeAtlas.ps1`.
 
-You can also launch from PowerShell:
-
-```powershell
-.\scripts\Launch-CodeAtlas.ps1
-```
-
-To shut down both services:
-
-```powershell
-.\scripts\Stop-CodeAtlas.ps1
-```
+If you only want a shortcut for the Start Menu or desktop, you can rerun the
+installer with `-SkipDesktop` or `-SkipStartMenu`.
 
 ### Run the services yourself
 

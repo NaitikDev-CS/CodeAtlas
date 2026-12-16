@@ -20,6 +20,9 @@ if (-not (Test-Path $python)) {
 
 $iconGenerator = Join-Path $Root "scripts\create_icon.py"
 & $python $iconGenerator $Icon
+if ($LASTEXITCODE -ne 0) {
+    throw "Could not generate the CodeAtlas shortcut icon."
+}
 
 function New-CodeAtlasShortcut([string]$Destination) {
     New-Item -ItemType Directory -Path (Split-Path $Destination) -Force | Out-Null
